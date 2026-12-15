@@ -110,6 +110,10 @@ Si se pasa un proyecto guardado como argumento, se abre directamente:
 ### Reportes
 - Reporte HTML abrible en el navegador.
 
+### Reporte en Navegador Web
+
+![img](img/Reporte.png)
+
 ### Acerca de
 `Ayuda → Acerca de Visual-C-Gtk3 v.1.87` muestra:
 
