@@ -1,4 +1,3 @@
-
 # Visual-C-Gtk3 v.1.87
 
 IDE visual escrito en **C** con interfaz **GTK+ 3** para crear aplicaciones en **C y C++**,
