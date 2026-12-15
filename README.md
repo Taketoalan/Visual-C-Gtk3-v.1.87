@@ -45,6 +45,14 @@ Si se pasa un proyecto guardado como argumento, se abre directamente:
 - Cierre desde el botón de la ventana o *Archivo → Salir* (Ctrl+Q).
 - Temas **oscuro** y **claro** en *Ver*.
 
+## Tema Claro
+![img](img/vcgtk_claro.png)
+
+
+## Tema Oscuro
+![img](img/vcgtk_oscuro.png)
+
+
 ### Diseñador de formularios
 - Paleta con más de 40 controles GTK3 organizados por categorías:
   básicos, entradas, contenedores, datos y ventanas.
