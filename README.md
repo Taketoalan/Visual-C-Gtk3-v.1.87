@@ -99,6 +99,10 @@ Si se pasa un proyecto guardado como argumento, se abre directamente:
   `SELECT`, `INSERT`, `CREATE`, `PRAGMA`, etc.; resultados en una tabla.
 - Exportar esquema a `schema.sql`.
 
+### Diseñador Visual de Tablas
+
+![img](img/tabla_create.png)
+
 ### Reportes
 - Reporte HTML abrible en el navegador.
 
