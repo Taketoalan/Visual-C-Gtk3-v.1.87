@@ -54,7 +54,7 @@ Si se pasa un proyecto guardado como argumento, se abre directamente:
 
 
 ### Diseñador de formularios
-- Paleta con más de 40 controles GTK3 organizados por categorías:
+- Paleta con 24 controles GTK3 organizados por categorías:
   básicos, entradas, contenedores, datos y ventanas.
 - Los controles se ven dentro del formulario (estilo Gambas3) y se **mueven con el mouse**
   (arrastre con captura global del puntero).
