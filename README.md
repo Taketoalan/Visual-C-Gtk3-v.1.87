@@ -67,7 +67,7 @@ Si se pasa un proyecto guardado como argumento, se abre directamente:
 
 ### Ventana Principal y Diseñador de Formularios
 
-![img](img/vcgtk_oscuro.png)
+![img](img/grapics_form.png)
 
 ### Consola
 - Terminal VTE real (`bash`) en una franja de ~215 px a todo el ancho, en la parte
