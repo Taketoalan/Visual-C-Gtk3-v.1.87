@@ -103,6 +103,10 @@ Si se pasa un proyecto guardado como argumento, se abre directamente:
 
 ![img](img/tabla_create.png)
 
+### Ingreso de Datos de la Tabla
+
+![img](img/create_campo.png)
+
 ### Reportes
 - Reporte HTML abrible en el navegador.
 
