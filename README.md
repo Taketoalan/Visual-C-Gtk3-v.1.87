@@ -69,6 +69,10 @@ Si se pasa un proyecto guardado como argumento, se abre directamente:
 
 ![img](img/grapics_form.png)
 
+## Proyecto en Ejecucion
+
+![img](img/form.png)
+
 ### Consola
 - Terminal VTE real (`bash`) en una franja de ~215 px a todo el ancho, en la parte
   inferior: la ventana completa cabe en pantalla y no se corta la consola.
@@ -80,7 +84,7 @@ Si se pasa un proyecto guardado como argumento, se abre directamente:
 - Se puede convertir en ventana flotante desde *Ver / Ventanas → Ventana de consola*.
 
 ### Proyectos
-- Panel izquierdo ("Proyecto y controles") con ancho fijo de ~290 px, redimensionable
+- Panel izquierdo (Proyecto) y derecho (propiedades y controles) con ancho fijo de ~290 px, redimensionable
   arrastrando el separador; se puede restaurar desde *Diseño → Restaurar tamaño de los paneles*.
 - Explorador de archivos con Formularios, Código fuente, Base de datos y Reportes.
 - Crear, eliminar, renombrar y abrir formularios con doble clic.
