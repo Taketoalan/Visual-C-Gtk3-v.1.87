@@ -65,11 +65,9 @@ Si se pasa un proyecto guardado como argumento, se abre directamente:
 - Generación de código C o C++ a partir del diseño, incluyendo tablas `GtkTreeView`,
   combos, contenedores y señales básicas.
 
-### Editor y compilación
-- Editor con resaltado de sintaxis C/C++, números de línea y auto-indentación.
-- **F5**: escribe `main.c`/`main.cpp`, `Makefile`, `README.md` y `schema.sql`,
-  compila y ejecuta dentro de la consola integrada.
-- Menú *Compilar* para compilar solamente o limpiar el proyecto.
+### Ventana Principal y Diseñador de Formularios
+
+![img](img/vcgtk_oscuro.png)
 
 ### Consola
 - Terminal VTE real (`bash`) en una franja de ~215 px a todo el ancho, en la parte
