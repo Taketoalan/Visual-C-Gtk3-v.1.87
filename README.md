@@ -86,7 +86,7 @@ Si se pasa un proyecto guardado como argumento, se abre directamente:
   arrastrando el separador; se puede restaurar desde *Diseño → Restaurar tamaño de los paneles*.
 - Explorador de archivos con Formularios, Código fuente, Base de datos y Reportes.
 - Crear, eliminar, renombrar y abrir formularios con doble clic.
-- Guardar en `project.vcg` (GKeyFile), abrir con Ctrl+O y guardar como.
+- Guardar en `Proyecto_GTK3_bin` (GKeyFile), abrir con Ctrl+O y guardar como.
 - carpeta por defecto: `~/Visual-C-GTK3/proyecto_actual/`.
 
 ### SQLite
