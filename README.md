@@ -87,7 +87,7 @@ Si se pasa un proyecto guardado como argumento, se abre directamente:
 - Explorador de archivos con Formularios, Código fuente, Base de datos y Reportes.
 - Crear, eliminar, renombrar y abrir formularios con doble clic.
 - Guardar en `project.vcg` (GKeyFile), abrir con Ctrl+O y guardar como.
-- carpeta por defecto: `~/Visual-C-Gtk3-Proyectos/<NombreDelProyecto>/`.
+- carpeta por defecto: `~/Visual-C-GTK3/proyecto_actual/`.
 
 ### SQLite
 - Crear/abrir base de datos.
