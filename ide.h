@@ -6,140 +6,150 @@
 #include <stdbool.h>
 
 #define MAX_CONTROLS 128
-#define MAX_FORMS 32
+#define MAX_PROJECT_ITEMS 256
+#define MAX_UNDO_STATES 64
 
 typedef enum {
+    CTRL_LABEL = 0,
     CTRL_BUTTON,
     CTRL_TOGGLEBUTTON,
-    CTRL_LABEL,
+    CTRL_CHECKBOX,
+    CTRL_RADIOBUTTON,
+    CTRL_LINKBUTTON,
+    CTRL_SWITCH,
     CTRL_ENTRY,
     CTRL_SEARCHENTRY,
-    CTRL_TEXTVIEW,
-    CTRL_CHECKBUTTON,
-    CTRL_RADIOBUTTON,
-    CTRL_COMBOBOX,
-    CTRL_COMBOBOX_TEXT,
     CTRL_SPINBUTTON,
-    CTRL_PROGRESSBAR,
-    CTRL_LEVELBAR,
     CTRL_SCALE,
-    CTRL_SWITCH,
-    CTRL_IMAGE,
-    CTRL_SPINNER,
+    CTRL_COMBOBOX,
+    CTRL_COLORBUTTON,
+    CTRL_FONTBUTTON,
+    CTRL_FILECHOOSER,
     CTRL_CALENDAR,
+    CTRL_TEXTVIEW,
     CTRL_TREEVIEW,
+    CTRL_IMAGE,
+    CTRL_PROGRESSBAR,
+    CTRL_SPINNER,
+    CTRL_STATUSBAR,
+    CTRL_INFOBAR,
     CTRL_FRAME,
-    CTRL_SEPARATOR,
-    CTRL_LINKBUTTON,
-    CTRL_VOLUMEBUTTON,
-    CTRL_COLORBUTTON
+    CTRL_BOX,
+    CTRL_GRID,
+    CTRL_NOTEBOOK,
+    CTRL_SCROLLEDWINDOW,
+    CTRL_EXPANDER,
+    CTRL_HSEPARATOR,
+    CTRL_VSEPARATOR
 } ControlType;
 
+typedef enum {
+    PROJ_ITEM_FORM = 0,
+    PROJ_ITEM_C_FILE,
+    PROJ_ITEM_CPP_FILE,
+    PROJ_ITEM_DB,
+    PROJ_ITEM_TABLE,
+    PROJ_ITEM_REPORT,
+    PROJ_ITEM_OTHER
+} ProjectItemType;
+
 typedef struct {
-    int id;
     ControlType type;
     char name[64];
     char text[128];
     char signal_name[64];
-    char handler_name[64];
+    char callback_name[64];
     int x;
     int y;
     int width;
     int height;
-    GtkWidget *widget;
 } FormControl;
 
 typedef struct {
-    char name[64];
-    char file_name[128];
-    int width;
-    int height;
-    FormControl controls[MAX_CONTROLS];
-    int control_count;
-} FormItem;
+    ProjectItemType kind;
+    char name[128];
+    char path[512];
+} ProjectElement;
 
 typedef struct {
     GtkWidget *window;
-    GtkWidget *main_paned_h;
-    GtkWidget *right_paned_h;
-    GtkWidget *center_paned_v;
-
-    /* Explorador de Proyectos */
-    GtkTreeStore *project_store;
     GtkWidget *project_tree;
-
-    /* Área Central */
+    GtkTreeStore *project_store;
+    GtkWidget *palette_box;
+    GtkWidget *canvas_area;
     GtkWidget *notebook;
-    GtkWidget *form_canvas;
-    GtkWidget *form_frame;
     GtkWidget *code_view;
     GtkTextBuffer *code_buffer;
-
-    /* Inspector de Propiedades */
-    GtkWidget *prop_name_entry;
-    GtkWidget *prop_text_entry;
-    GtkWidget *prop_signal_combo;
-    GtkWidget *prop_handler_entry;
-    GtkWidget *prop_x_spin;
-    GtkWidget *prop_y_spin;
-    GtkWidget *prop_w_spin;
-    GtkWidget *prop_h_spin;
-
-    /* Consola */
     GtkWidget *console_view;
     GtkTextBuffer *console_buffer;
+    GtkWidget *prop_grid;
 
-    /* Estado del Proyecto */
-    char project_dir[256];
-    char project_name[64];
-    char language[8];
-    char db_path[256];
-    sqlite3 *db;
-
-    /* Formularios del Proyecto */
-    FormItem forms[MAX_FORMS];
-    int form_count;
-    int active_form_idx;
-
-    /* Controles en el Formulario Activo */
     FormControl controls[MAX_CONTROLS];
     int control_count;
     int selected_control_idx;
-    bool is_dark_theme;
+    bool dragging;
+    int drag_offset_x;
+    int drag_offset_y;
+
+    ProjectElement items[MAX_PROJECT_ITEMS];
+    int item_count;
+
+    char project_name[128];
+    char project_dir[256];
+    char current_source_path[512];
+    char language[16];
+    char db_path[512];
+    sqlite3 *db;
+
+    char *undo_stack[MAX_UNDO_STATES];
+    int undo_count;
+    int undo_pos;
+    bool applying_history;
+    bool dark_theme;
 } IDEState;
 
 extern IDEState ide;
 
-/* Funciones de UI y Consola */
+/* main.c */
 void log_console(const char *msg);
-void toggle_theme(GtkWidget *widget, gpointer data);
-void show_about_dialog(GtkWidget *widget, gpointer data);
+void push_code_undo_snapshot(void);
+void undo_code_action(void);
+void redo_code_action(void);
+void register_project_element(ProjectItemType kind, const char *name, const char *path);
 void refresh_project_tree(void);
+void add_project_item_dialog(GtkWidget *widget, gpointer data);
+void remove_selected_project_item(GtkWidget *widget, gpointer data);
+void apply_ide_theme(bool dark);
+void on_toggle_theme_clicked(GtkWidget *widget, gpointer data);
+void show_about_dialog(GtkWidget *widget, gpointer data);
+void highlight_source_syntax_geany(void);
+void on_code_buffer_changed_syntax(GtkTextBuffer *buffer, gpointer user_data);
+void clear_code_error_highlights(void);
+void highlight_code_error_line(int line_num, const char *detail);
+void suggest_fix_for_error(const char *err_line, const char *lang);
+void save_as_source_dialog(GtkWidget *widget, gpointer data);
+void create_new_project_dialog(GtkWidget *widget, gpointer data);
+void open_project_dialog(GtkWidget *widget, gpointer data);
+void compile_and_run_project(GtkWidget *widget, gpointer data);
+void populate_gtk3_palette(void);
 
-/* Diseñador de Formularios (designer.c) */
-GtkWidget* create_toolbox_panel(void);
-GtkWidget* create_form_designer_panel(void);
-GtkWidget* create_properties_panel(void);
-void update_properties_inspector(int idx);
-void generate_c_code_from_form(void);
-void delete_selected_control(void);
+/* designer.c */
+GdkPixbuf *create_control_icon_pixbuf(ControlType type, int size);
+const char *control_type_label(ControlType type);
 void init_default_form(void);
-void add_new_form_dialog(GtkWidget *widget, gpointer data);
-void switch_to_form(int form_idx);
+void add_control_to_form(ControlType type, int x, int y, const char *custom_text);
+void rebuild_properties_panel(void);
+void generate_c_code_from_form(void);
+gboolean draw_form_canvas(GtkWidget *widget, cairo_t *cr, gpointer data);
+gboolean on_canvas_button_press(GtkWidget *widget, GdkEventButton *event, gpointer data);
+gboolean on_canvas_motion_notify(GtkWidget *widget, GdkEventMotion *event, gpointer data);
+gboolean on_canvas_button_release(GtkWidget *widget, GdkEventButton *event, gpointer data);
 
-/* Gestor SQLite3 y Reportes (db_manager.c) */
+/* db_designer.c */
+void connect_project_db(const char *path);
 void open_database_designer(GtkWidget *widget, gpointer data);
 void open_db_table_designer(GtkWidget *widget, gpointer data);
 void open_db_table_data_dialog(const char *table_name);
 void generate_sqlite_report(GtkWidget *widget, gpointer data);
-void connect_project_db(const char *path);
-
-/* Compilador, Proyectos y Ejecución (compiler.c) */
-void compile_and_run_project(GtkWidget *widget, gpointer data);
-void create_new_project_dialog(GtkWidget *widget, gpointer data);
-void open_project_dialog(GtkWidget *widget, gpointer data);
-void highlight_code_error_line(int line_num, const char *detail);
-void clear_code_error_highlights(void);
-void suggest_fix_for_error(const char *err_line, const char *lang);
 
 #endif

@@ -1,0 +1,1 @@
+make clean && make && ./visual_c_gtk3
